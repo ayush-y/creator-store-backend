@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import org.aspectj.bridge.IMessage;
 
@@ -32,13 +33,13 @@ public class Product {
 
     private String category;
 
-    @NotBlank(message = "price is required")
-    @DecimalMin(value = "0.0", inclusive = false, message = "Price always greater than 0")
+    @NotNull(message = "Price is required")
+    @DecimalMin(value = "0.0", inclusive = false, message = "Price must be greater than 0")
     @Column(nullable = false)
     private BigDecimal price;
 
-    @NotBlank(message = "stock quantity is required")
-    @Min(value = 0, message = "Stock can not be less than zero")
+    @NotNull(message = "Stock quantity is required")
+    @Min(value = 0, message = "Stock cannot be less than 0")
     @Column(name = "stock_quantity", nullable = false)
     private Integer stockQuantity;
 
